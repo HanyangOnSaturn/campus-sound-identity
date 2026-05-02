@@ -99,9 +99,9 @@ canvas {
   font-family: inherit;
   font-size: 16px;
   font-weight: 500;
-  border: 2px solid var(--accent);
+  border: 2px solid var(--btnColor, var(--accent));
   background: white;
-  color: var(--accent);
+  color: var(--btnColor, var(--accent));
   border-radius: 6px;
   cursor: pointer;
   transition: transform 0.15s ease, background 0.15s ease,
@@ -110,7 +110,7 @@ canvas {
 }
 .btn-emotion:hover:not(:disabled) {
   transform: translateY(-2px);
-  background: #f1efff;
+  background: var(--btnHoverBg, #f1efff);
 }
 .btn-emotion:active:not(:disabled) { transform: translateY(0); }
 .btn-emotion:disabled {
@@ -324,12 +324,12 @@ canvas {
 <section>
   <div class="prompt">How are you feeling right now?</div>
   <div class="grid">
-    <button class="btn-emotion" data-emotion="calm">Calm</button>
-    <button class="btn-emotion" data-emotion="stressed">Stressed</button>
-    <button class="btn-emotion" data-emotion="happy">Happy</button>
-    <button class="btn-emotion" data-emotion="tired">Tired</button>
-    <button class="btn-emotion" data-emotion="sad">Sad</button>
-    <button class="btn-emotion" data-emotion="excited">Excited</button>
+    <button class="btn-emotion" data-emotion="sad"      style="--btnColor:#4A90E2; --btnHoverBg:#eaf3fc">Sad</button>
+    <button class="btn-emotion" data-emotion="calm"     style="--btnColor:#8FCDDB; --btnHoverBg:#eef8fb">Calm</button>
+    <button class="btn-emotion" data-emotion="happy"    style="--btnColor:#FFD54F; --btnHoverBg:#fff8e1">Happy</button>
+    <button class="btn-emotion" data-emotion="excited"  style="--btnColor:#FF9933; --btnHoverBg:#fff1e3">Excited</button>
+    <button class="btn-emotion" data-emotion="tired"    style="--btnColor:#B5A7E0; --btnHoverBg:#f3f0fb">Tired</button>
+    <button class="btn-emotion" data-emotion="stressed" style="--btnColor:#E94B4B; --btnHoverBg:#fdecec">Stressed</button>
   </div>
 </section>
 
@@ -371,12 +371,13 @@ const NOTE = {
 
 // Emotion definitions: colour, oscillator wave, allowed pitches
 const EMOTIONS = {
-  calm:     { label: 'Calm',     color: '#4DB6AC', wave: 'sine',     notes: ['C4','G4'] },
-  stressed: { label: 'Stressed', color: '#FF7043', wave: 'sawtooth', notes: ['E5','G5'] },
-  happy:    { label: 'Happy',    color: '#FFB300', wave: 'triangle', notes: ['C5','E5','G5','C6'] },
-  tired:    { label: 'Tired',    color: '#7986CB', wave: 'sine',     notes: ['G3','E3','C3'] },
-  sad:      { label: 'Sad',      color: '#9575CD', wave: 'triangle', notes: ['E4','A4'] },
-  excited:  { label: 'Excited',  color: '#FF5252', wave: 'square',   notes: ['C5','E5','G5'] }
+  // Colours matched to the cardboard prototype face stickers.
+  calm:     { label: 'Calm',     color: '#8FCDDB', wave: 'sine',     notes: ['C4','G4'] },
+  stressed: { label: 'Stressed', color: '#E94B4B', wave: 'sawtooth', notes: ['E5','G5'] },
+  happy:    { label: 'Happy',    color: '#FFD54F', wave: 'triangle', notes: ['C5','E5','G5','C6'] },
+  tired:    { label: 'Tired',    color: '#B5A7E0', wave: 'sine',     notes: ['G3','E3','C3'] },
+  sad:      { label: 'Sad',      color: '#4A90E2', wave: 'triangle', notes: ['E4','A4'] },
+  excited:  { label: 'Excited',  color: '#FF9933', wave: 'square',   notes: ['C5','E5','G5'] }
 };
 
 const VOICE_COLOR = '#9E9E9E';
